@@ -1,0 +1,19 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <Author>unmonitoredlemmings</Author>
+    <Name>Scrooge McDuck</Name>
+    <RepoUrl>https://github.com/unmonitoredlemmings/ScroogeMcDuck</RepoUrl>
+    <Punchline>Watch your gil and experience grow, one hour at a time.</Punchline>
+    <Description>Track gil and job experience per hour with a movable, resizable live display and separate bar, pie, and line chart windows.</Description>
+    <Tags>gil;experience;xp;tracking;overlay</Tags>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScroogeMcDuck.Core\ScroogeMcDuck.Core.csproj" />
+    <Content Include="..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

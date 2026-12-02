@@ -1,0 +1,67 @@
+name: Build and check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.403'
+
+      - name: Select the .NET 10 SDK
+        run: |
+          if (-not (Test-Path -LiteralPath global.json)) {
+            dotnet new globaljson --sdk-version 10.0.403 --roll-forward latestPatch
+            if ($LASTEXITCODE -ne 0) { throw 'Could not select the .NET 10 SDK.' }
+          }
+
+      - name: Download the pinned Dalamud API 15 build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # Official promotion of 15.0.4.1. The commit pins both metadata and ZIP.
+          $distributionCommit = '74c1ebada2e4b2036d39c2f1ff52f1d4b95180fa'
+          $distributionBase = "https://raw.githubusercontent.com/goatcorp/dalamud-distrib/$distributionCommit"
+          $expectedVersion = [version]'15.0.4.1'
+          $metadata = Invoke-RestMethod -Uri "$distributionBase/version"
+          if ([version]$metadata.AssemblyVersion -ne $expectedVersion) {
+            throw "Expected Dalamud $expectedVersion, received metadata for $($metadata.AssemblyVersion)."
+          }
+          $dalamudDirectory = Join-Path $env:RUNNER_TEMP 'dalamud-api15'
+          $archive = Join-Path $env:RUNNER_TEMP 'dalamud-api15.zip'
+          Invoke-WebRequest -Uri "$distributionBase/latest.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $dalamudDirectory -Force
+          $assembly = Join-Path $dalamudDirectory 'Dalamud.dll'
+          $actualVersion = [Reflection.AssemblyName]::GetAssemblyName($assembly).Version
+          if ($actualVersion -ne $expectedVersion -or $actualVersion.Major -ne 15) {
+            throw "Expected Dalamud API 15 ($expectedVersion), received $actualVersion. Update dependencies deliberately before changing this pin."
+          }
+          "DALAMUD_HOME=$dalamudDirectory" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Build, run tracker checks, and package
+        run: ./build.ps1
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ScroogeMcDuck-package
+          path: dist/ScroogeMcDuck-*.zip
+          if-no-files-found: error
+          retention-days: 14

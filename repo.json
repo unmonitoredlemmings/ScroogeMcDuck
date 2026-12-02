@@ -1,0 +1,30 @@
+[
+  {
+    "Author": "unmonitoredlemmings",
+    "Name": "Scrooge McDuck",
+    "InternalName": "ScroogeMcDuck",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Track gil and job experience per hour with a movable, resizable live display and separate bar, pie, and line chart windows.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/unmonitoredlemmings/ScroogeMcDuck",
+    "Tags": [
+      "gil",
+      "experience",
+      "xp",
+      "tracking",
+      "overlay"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Watch your gil and experience grow, one hour at a time.",
+    "AcceptsFeedback": true,
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/unmonitoredlemmings/ScroogeMcDuck/main/releases/ScroogeMcDuck-1.0.0.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/unmonitoredlemmings/ScroogeMcDuck/main/releases/ScroogeMcDuck-1.0.0.zip",
+    "LastUpdate": 1796213675
+  }
+]

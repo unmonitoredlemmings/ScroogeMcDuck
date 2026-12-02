@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ScroogeMcDuck.Core/ScroogeMcDuck.Core.csproj" />
+  <Project Path="ScroogeMcDuck/ScroogeMcDuck.csproj" />
+  <Project Path="ScroogeMcDuck.Tests/ScroogeMcDuck.Tests.csproj" />
+</Solution>
